@@ -68,9 +68,17 @@ class SinglyLinkedList:
                 self.size += 1
                 return
             # Si llegamos a una posición inermedia 
-            # 🪊 TODO: Pendiente de terminar
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+        return 
+def append_at_location(self ,data, index):
 
-
+    def print_list(self)
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
 
 
 # 1 Creo funcion principal 
