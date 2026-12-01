@@ -36,5 +36,6 @@ current = node_01
 # while: no esta definido la cantida de veces de repeticion 
 # hasta tener la condicion (None)
 
-for node_val in node_01.iter():
-    print(node_val)
+if __name__ == "__main__":
+    for node_val in node_01.iter():
+        print(node_val)
