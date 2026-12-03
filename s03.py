@@ -54,6 +54,7 @@ class SinglyLinkedList:
 
             # Incrementando en 1 el tamaño
             self.size +=1
+            return
 
         # Crdeando variables de control
         # para las inserciones intermedias
@@ -78,11 +79,88 @@ class SinglyLinkedList:
         prev.next = new_node
         self.size += 1
 
+    # Borrando el ultimo elemento de la lista 
+    def delete_last_node(self):
+        # Si la lista esta vacia, no se puede borrar
+        if self.head is None:
+            print("Lista vacia no puedo eliminar el ultimo nodo")
+            return None
+        # Si la lista tiene solo un elemento 
+        if self.head.next is None:
+            delete_data = self.head.data
+            self.head = None
+            self.tail = None
+            self.size -= 1
+            return delete_data
+
+        # Cuando la lista tiene más de un nodo
+        current = self.head
+        # Recorremos 
+        while current.next.next:
+            current = current.next 
+        delete_data = current.next.data 
+        current.next = None 
+        self.tail = current
+        self.size -= 1
+        return delete_data 
+
+
     def print_list(self):
         current = self.head
         while current:
             print(current.data)
             current = current.next
+
+
+    # Caso 1: Eliminando un nodo por su valor 
+    def delete_by_value(self, value):
+        # Si la lista esta vacia, no se puede eliminar nada 🤦‍♂️ 
+        if self.head is None:
+            print("No se puede borrar ningun elemento")
+            return None
+
+        # Caso 2: Si el nodo eliminado es el primer nodo 
+        if self.head.data == value:
+            return self.delete_first_node() 
+        # Caso 3: Qué el nodo a borrar esta en medio de la lista 
+        # Nos posicionamos en el primer nodo 
+        current = self.head
+        # Interamos 
+        while current.next and current.next.data != value:
+            current = current.next
+        # Si llegamos al final 
+        if current.next is None:
+            print(f"No se encontro el valor {value}en la lista")
+            return None
+
+        # Si se encontro el valor 
+        delete_value = current.next.data
+        current.next = current.next.next
+
+        # Si el nodo a eliminaarse es el ultimo 
+        # Se debe actualizar el tail
+        if current.next is None:
+            self.tail = current
+        self.size -= 1
+        return delete_value
+
+    # Borrando el primer elemento de la lista 
+    def delete_first_node(self):
+        # Esta lista esta vacia? 
+        if self.head is None:
+            print ("Lista vacia, no se puede eliminar nodo")
+            return None
+        deleted_data = self.head.data
+        self.head = self.head.next  
+        # Quede la lista vacia ahora?
+        if self.head is None:
+            self.tail = None
+
+        #  Actualizando propiedad size
+        self.size -= 1
+
+        # Retornamos el dato del nodo que borramos
+        return deleted_data  
 
 
 
@@ -95,6 +173,13 @@ def main():
     my_list.append("Fresh baker's yeast")
     my_list.append("Sugar")
     my_list.append("Eggs")
+
+    # Borrando el primer nodo de la lista 
+    del_value = my_list.delete_by_value("Strong bread flour")
+    if del_value is not None:
+        print(f"Se borro existosamente el valor {del_value}")
+    else:
+        print(f"No se encontro el valor a borrar")
 
     # Imprimiendo la lista
     my_list.print_list()
