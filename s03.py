@@ -168,7 +168,7 @@ class SinglyLinkedList:
 def main():
     # Creando una instancia de una lista enlazada
     my_list = SinglyLinkedList()
-    # Agregar elementos a la lista 
+    # Agregar elem1entos a la lista 
     my_list.append("Strong bread flour")
     my_list.append("Fresh baker's yeast")
     my_list.append("Sugar")
